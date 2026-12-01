@@ -1,0 +1,24 @@
+# Imágenes de Sobremesa
+
+Todas las imágenes viven en `public/imagenes/`. Para reemplazar una, guarda tu archivo **con el mismo nombre** en esa carpeta y recarga la página. No hay que tocar ningún componente.
+Si cambias un nombre o un texto alternativo, edita `src/datos/imagenes.ts`.
+
+Los archivos actuales son placeholders locales. Cada uno muestra su nombre, su tamaño y su proporción en la esquina superior derecha.
+
+**Dirección de luz y color (para todas):** luz natural cálida de media mañana o tarde, sombras suaves pero definidas, fondos neutros de cerámica, madera clara o mantel de lino crudo. La paleta debe convivir con el fondo masa `#F3ECDC`, el café `#3A2314` y el amarillo lulo `#F5B51B`. Usa contraste medio y saturación natural, sin filtros fríos ni HDR. Evita sombreros vueltiaos, banderas y cualquier otro cliché como protagonista: la identidad está en la comida y la vajilla (barro, peltre esmaltado, totumas, madera).
+
+| Archivo | Sección y función | Tamaño recomendado (proporción) | Qué generar | Encuadre, sujeto y espacio libre | Luz y color |
+|---|---|---|---|---|---|
+| `hero-ajiaco.png` | Hero. Plato protagonista bajo el titular; la franja amarilla tapa su mitad inferior | 1600 × 1000 (16:10), **PNG con fondo transparente** | Plato hondo de ajiaco santafereño con media mazorca, alcaparras y crema en un platico aparte, visto en 3/4 desde arriba | Plato centrado y recortado, que ocupe todo el ancho. **El borde superior del plato debe tocar la parte alta del lienzo**: solo se ve el 60 % superior. Sin manos ni cubiertos | Luz cálida lateral desde la izquierda, sombra propia suave (sin sombra proyectada, porque va recortado) |
+| `destacado-ajiaco.jpg` | Platos de la casa. Tarjeta alta de la izquierda, con texto blanco encima | 1200 × 1500 (4:5) | Ajiaco servido en plato de barro sobre mesa de madera, con mazorca y una cuchara de palo al lado | Plato en el **tercio superior y centro**. El **40 % inferior** debe quedar tranquilo (mantel o madera), porque ahí va el texto. La esquina superior izquierda también debe estar despejada para la etiqueta | Cálida, de tono medio a oscuro abajo para que el texto blanco se lea |
+| `destacado-posta.jpg` | Platos de la casa. Tarjeta ancha superior derecha, con texto encima a la izquierda | 1600 × 900 (16:9) | Posta negra en tajadas con salsa brillante, arroz de coco y tajadas de maduro | Plato a la **derecha** del encuadre; **mitad izquierda despejada** y más oscura para el texto | Contraste alto, tonos caoba y dorados |
+| `antojo-sancocho.jpg` | Rueda de antojos: "Algo calientico" | 1200 × 900 (4:3) | Sancocho de gallina humeante en plato de barro, con arroz y aguacate al lado | Plato centrado con un poco de aire alrededor (la tarjeta recorta los bordes con radio) | Vapor visible a contraluz, fondo arena |
+| `antojo-ceviche.jpg` | Rueda de antojos: "Algo fresco" | 1200 × 900 (4:3) | Ceviche de camarón costeño en copa, con limón y galletas de soda | Copa centrada, ligeramente baja | Luz brillante de mediodía, fondo claro |
+| `antojo-brevas.jpg` | Rueda de antojos: "Un antojito" | 1200 × 900 (4:3) | Brevas caladas con arequipe y tajada de queso fresco | Plato pequeño centrado, cenital o en 3/4 | Cálida, con brillo del almíbar |
+| `antojo-picada.jpg` | Rueda de antojos: "Para la mesa" | 1200 × 900 (4:3) | Picada sobre tabla de madera: chicharrón, morcilla, chorizo, papa criolla, arepitas y ají | Tabla completa en cenital, que ocupe el 80 % del encuadre | Cálida, de tarde |
+| `lugar-salon.jpg` | Siéntate. Foto grande con 4 puntos numerados encima | 1800 × 1400 (9:7) | Interior del restaurante: barra con fogones al fondo, ventanal a la izquierda, una mesa larga al frente y un rincón con luz baja a la derecha. Con gente de fondo, desenfocada | Los puntos están en: barra (58 % horizontal, 52 % vertical), ventana (18 %, 38 %), mesa larga (34 %, 78 %) y rincón (84 %, 30 %). Si tu foto cambia, ajusta `x` e `y` en `src/datos/restaurante.ts` → `zonas` | Luz de tarde entrando por el ventanal, maderas claras y detalles verdes o mostaza |
+| `visita-mesa.jpg` | Te esperamos. Tarjeta vertical de la izquierda | 1000 × 1400 (5:7) | Mesa servida vista desde arriba, con varios platos, jugos y manos compartiendo | Cenital. Llena todo el encuadre (se recorta por los lados en pantallas grandes) | Cálida, alegre |
+| `visita-sobremesa.jpg` | Te esperamos. Tarjeta central con pie "La sobremesa del domingo" | 1600 × 1000 (16:10) | Dos o tres personas conversando en la mesa después de comer, con pocillos de tinto | Personas en el tercio derecho, la mesa al frente. Sin mirar a cámara | Luz natural lateral, ambiente relajado |
+| `visita-onces.jpg` | Te esperamos. Tarjeta inferior derecha | 1200 × 1200 (1:1) | Pocillo de chocolate santafereño con almojábana y queso | Centrado, en 3/4, con aire alrededor | Cálida, de tarde |
+
+Consejo: exporta los JPG con calidad 80–85 y un ancho de 1600–1800 px como máximo. `next/image` genera las versiones optimizadas.

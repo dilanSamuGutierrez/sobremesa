@@ -1,0 +1,132 @@
+@import "tailwindcss";
+
+/* Tokens de Sobremesa: masa de maíz, café de olla y lulo */
+@theme {
+  --color-masa: #f3ecdc;
+  --color-masa-2: #e9dfc8;
+  --color-cafe: #3a2314;
+  --color-cafe-2: #5a3a24;
+  --color-lulo: #f5b51b;
+  --color-lulo-claro: #fbd77a;
+
+  --font-sans: var(--fuente-sans), system-ui, sans-serif;
+  --font-display: var(--fuente-display), "Arial Black", sans-serif;
+  --font-mano: var(--fuente-mano), "Comic Sans MS", cursive;
+
+  --animate-entrar: entrar 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-latir: latir 2.2s ease-out infinite;
+}
+
+@keyframes entrar {
+  from {
+    transform: translateY(28%);
+    opacity: 0;
+  }
+}
+
+@keyframes latir {
+  0% {
+    box-shadow: 0 0 0 0 rgb(245 181 27 / 0.7);
+  }
+  70%,
+  100% {
+    box-shadow: 0 0 0 16px rgb(245 181 27 / 0);
+  }
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+body {
+  background: var(--color-masa);
+  color: var(--color-cafe);
+  font-family: var(--font-sans);
+  font-weight: 500;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background: var(--color-lulo);
+  color: var(--color-cafe);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-lulo);
+  outline-offset: 3px;
+}
+
+/* Contenido que GSAP revela: oculto solo si JS está activo y hay movimiento */
+.js [data-revelar] {
+  opacity: 0;
+}
+
+/* Cortes diagonales entre secciones (como en la referencia) */
+.corte-arriba {
+  clip-path: polygon(0 3.4vw, 100% 0, 100% 100%, 0 100%);
+}
+.corte-ambos {
+  clip-path: polygon(0 3.4vw, 100% 0, 100% calc(100% - 3.4vw), 0 100%);
+}
+.corte-abajo {
+  clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3.4vw), 0 100%);
+}
+
+/* Borde de tiquete con dientes redondos */
+/* Los dientes se pintan con el color del fondo de la sección (café) */
+.tiquete {
+  position: relative;
+}
+.tiquete::before,
+.tiquete::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 10px;
+  background: radial-gradient(circle at 50% 0, var(--color-cafe) 6.5px, transparent 7px) 0 0 / 22px 10px repeat-x;
+}
+.tiquete::before {
+  top: 0;
+}
+.tiquete::after {
+  bottom: 0;
+  transform: scaleY(-1);
+}
+
+.codigo-barras {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--color-cafe) 0 2px,
+    transparent 2px 4px,
+    var(--color-cafe) 4px 5px,
+    transparent 5px 8px,
+    var(--color-cafe) 8px 11px,
+    transparent 11px 12px
+  );
+}
+
+.sin-barra {
+  scrollbar-width: none;
+}
+.sin-barra::-webkit-scrollbar {
+  display: none;
+}
